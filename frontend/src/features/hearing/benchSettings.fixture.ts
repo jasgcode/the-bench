@@ -1,0 +1,107 @@
+import type { JudgeInstructionCatalog } from './benchSettings'
+
+/** A small catalog with one of each kind of setting, for tests. */
+export const TEST_CATALOG: JudgeInstructionCatalog = {
+  version: 1,
+  sections: ['timing', 'attitude', 'content'],
+  settings: [
+    {
+      id: 'first_question_timing',
+      section: 'timing',
+      title: 'First question timing',
+      description: 'How long before the first question.',
+      starred: true,
+      kind: 'choice',
+      default: ['after_opening'],
+      min: 1,
+      max: 1,
+      binds: 'opening_block',
+      options: [
+        { id: 'immediately', label: 'Immediately', description: 'At once.', seconds: 0 },
+        {
+          id: 'after_opening',
+          label: 'After the opening',
+          description: 'Two minutes.',
+          seconds: 120,
+        },
+        {
+          id: 'late',
+          label: 'Late',
+          description: 'The final two minutes.',
+          seconds_before_end: 120,
+        },
+      ],
+    },
+    {
+      id: 'answer_length',
+      section: 'timing',
+      title: 'Answer-length tolerance',
+      description: 'How long your answer can run.',
+      starred: false,
+      kind: 'choice',
+      default: ['medium'],
+      min: 1,
+      max: 1,
+      binds: 'answer_window',
+      options: [
+        { id: 'short', label: 'Short', description: 'About 20 seconds.', seconds: 20 },
+        { id: 'medium', label: 'Medium', description: 'About 30 seconds.', seconds: 30 },
+      ],
+    },
+    {
+      id: 'tone',
+      section: 'attitude',
+      title: 'Tone',
+      description: 'How the judge sounds.',
+      starred: true,
+      kind: 'choice',
+      default: ['neutral'],
+      min: 1,
+      max: 1,
+      binds: '',
+      options: [
+        { id: 'warm', label: 'Warm', description: 'Encouraging and friendly.' },
+        { id: 'neutral', label: 'Neutral', description: 'Professional and even.' },
+        { id: 'brusque', label: 'Brusque', description: 'Short and impatient.' },
+      ],
+    },
+    {
+      id: 'primary_focus',
+      section: 'content',
+      title: 'Primary focus',
+      description: 'Choose one or two.',
+      starred: false,
+      kind: 'multi',
+      default: ['law'],
+      min: 1,
+      max: 2,
+      binds: '',
+      options: [
+        { id: 'facts', label: 'Facts and record', description: 'Record command.' },
+        { id: 'law', label: 'Law and precedent', description: 'Legal accuracy.' },
+        { id: 'remedy', label: 'Remedy', description: 'What the court should order.' },
+      ],
+    },
+  ],
+  benches: [
+    {
+      id: 'realistic',
+      label: 'Realistic appellate',
+      description: 'A prepared, even-handed panel.',
+      default: true,
+      values: {},
+    },
+    {
+      id: 'hot_bench',
+      label: 'Hot bench',
+      description: 'Questions from your first sentence.',
+      default: false,
+      values: {
+        first_question_timing: ['immediately'],
+        answer_length: ['short'],
+        tone: ['brusque'],
+      },
+    },
+  ],
+  question_types: [],
+}

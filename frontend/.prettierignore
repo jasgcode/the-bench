@@ -1,0 +1,9 @@
+dist
+node_modules
+.remember
+bun.lock
+src/routeTree.gen.ts
+src/api/types.ts
+test-results
+playwright-report
+blob-report

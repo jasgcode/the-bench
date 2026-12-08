@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "sections": ["timing", "attitude", "responses"],
+  "settings": [
+    {
+      "id": "pace",
+      "section": "timing",
+      "title": "How often the bench asks",
+      "description": "The demo bench waits at least this long between questions.",
+      "starred": true,
+      "kind": "choice",
+      "default": ["standard"],
+      "min": 1,
+      "max": 1,
+      "binds": "",
+      "options": [
+        {
+          "id": "patient",
+          "label": "Patient",
+          "description": "About once a minute.",
+          "seconds": null,
+          "seconds_before_end": null
+        },
+        {
+          "id": "standard",
+          "label": "Standard",
+          "description": "Every half minute.",
+          "seconds": null,
+          "seconds_before_end": null
+        },
+        {
+          "id": "hot",
+          "label": "Hot bench",
+          "description": "As soon as it can.",
+          "seconds": null,
+          "seconds_before_end": null
+        }
+      ]
+    },
+    {
+      "id": "first_question",
+      "section": "timing",
+      "title": "First question",
+      "description": "How long counsel speaks before the bench may interrupt.",
+      "starred": true,
+      "kind": "choice",
+      "default": ["after_intro"],
+      "min": 1,
+      "max": 1,
+      "binds": "opening_block",
+      "options": [
+        {
+          "id": "immediately",
+          "label": "Immediately",
+          "description": "No protected opening.",
+          "seconds": 0,
+          "seconds_before_end": null
+        },
+        {
+          "id": "after_intro",
+          "label": "After the introduction",
+          "description": "Counsel gets two minutes first.",
+          "seconds": 120,
+          "seconds_before_end": null
+        }
+      ]
+    },
+    {
+      "id": "answer_window",
+      "section": "timing",
+      "title": "Time to answer",
+      "description": "How long counsel may answer before the bench asks again.",
+      "starred": false,
+      "kind": "choice",
+      "default": ["long"],
+      "min": 1,
+      "max": 1,
+      "binds": "answer_window",
+      "options": [
+        {
+          "id": "short",
+          "label": "Short",
+          "description": "Ten seconds.",
+          "seconds": 10,
+          "seconds_before_end": null
+        },
+        {
+          "id": "long",
+          "label": "Long",
+          "description": "Thirty seconds.",
+          "seconds": 30,
+          "seconds_before_end": null
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "section": "attitude",
+      "title": "Tone",
+      "description": "How the demo bench words its questions.",
+      "starred": true,
+      "kind": "choice",
+      "default": ["neutral"],
+      "min": 1,
+      "max": 1,
+      "binds": "",
+      "options": [
+        {
+          "id": "neutral",
+          "label": "Neutral",
+          "description": "Plain and courteous.",
+          "seconds": null,
+          "seconds_before_end": null
+        },
+        {
+          "id": "brisk",
+          "label": "Brisk",
+          "description": "Short, never rude.",
+          "seconds": null,
+          "seconds_before_end": null
+        }
+      ]
+    },
+    {
+      "id": "hypotheticals",
+      "section": "responses",
+      "title": "Hypotheticals",
+      "description": "How often a question changes the facts.",
+      "starred": false,
+      "kind": "choice",
+      "default": ["rarely"],
+      "min": 1,
+      "max": 1,
+      "binds": "",
+      "options": [
+        {
+          "id": "rarely",
+          "label": "Rarely",
+          "description": "Mostly the record.",
+          "seconds": null,
+          "seconds_before_end": null
+        },
+        {
+          "id": "often",
+          "label": "Often",
+          "description": "Most questions.",
+          "seconds": null,
+          "seconds_before_end": null
+        }
+      ]
+    }
+  ],
+  "benches": [
+    {
+      "id": "demo_standard",
+      "label": "Standard demo bench",
+      "description": "Questions every half minute after a two-minute opening.",
+      "default": true,
+      "values": {
+        "pace": ["standard"],
+        "first_question": ["after_intro"],
+        "answer_window": ["long"],
+        "tone": ["neutral"],
+        "hypotheticals": ["rarely"]
+      }
+    },
+    {
+      "id": "demo_hot",
+      "label": "Hot demo bench",
+      "description": "Interrupts early and often.",
+      "default": false,
+      "values": {
+        "pace": ["hot"],
+        "first_question": ["immediately"],
+        "answer_window": ["short"],
+        "tone": ["brisk"],
+        "hypotheticals": ["often"]
+      }
+    }
+  ],
+  "question_types": [
+    {
+      "id": "clarify",
+      "title": "Clarifying",
+      "purpose": "Pin down counsel's position.",
+      "stages": ["opening", "middle", "closing"],
+      "examples": ["What is your best case for that?"],
+      "anticipated": ["A one-sentence statement of the rule counsel wants."]
+    }
+  ]
+}

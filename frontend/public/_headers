@@ -1,0 +1,21 @@
+# Security headers in the `_headers` format that several static hosts read from
+# the build output root (Cloudflare Pages/Workers assets, Netlify). Hosts that
+# do not read it need the same headers set in their own config.
+#
+# Deliberately NO Content-Security-Policy. The Azure Speech SDK, which drives
+# microphone capture for the hearing loop, builds both its `speech-processor`
+# AudioWorklet and its timer Worker from URL.createObjectURL blobs. A
+# script-src that omits blob: silently kills speech recognition, and the failure
+# surfaces as a dead microphone rather than a console error anyone connects to
+# this file. Add worker-src/script-src blob: alongside any CSP added here, and
+# smoke-test a live hearing before shipping it.
+#
+# camera=(self) is for the opt-in presentation coach, which records and
+# analyses video in the browser only. A CSP added here also needs
+# 'wasm-unsafe-eval' in script-src for its on-device model.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), geolocation=(), microphone=(self)
+  X-Robots-Tag: noindex, nofollow, noarchive

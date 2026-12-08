@@ -1,0 +1,44 @@
+{
+  "id": "judge-4",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.75,
+    "weight": 0.3,
+    "race": {
+      "african": 0.1,
+      "asian": 0.45,
+      "caucasian": 0.45
+    }
+  },
+  "skin": "cutoff3d_indian_female_enhanced",
+  "eyebrows": "eyebrow009",
+  "brow_color": [
+    0.12,
+    0.1,
+    0.09
+  ],
+  "hair": "rehmanpolanski_hair_bun_brown",
+  "hair_color": [
+    0.42,
+    0.42,
+    0.44
+  ],
+  "glasses": {
+    "shape": "soft",
+    "color": [
+      0.55,
+      0.02,
+      0.05
+    ],
+    "thickness": 0.2,
+    "height": 0.95
+  },
+  "clothes": [
+    "toigo_female_double-breasted_suit"
+  ],
+  "fabric_color": [
+    0.02,
+    0.24,
+    0.15
+  ]
+}

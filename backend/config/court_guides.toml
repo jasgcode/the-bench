@@ -1,0 +1,120 @@
+# Court-by-court decorum guide for rubric Section 6 (Courtroom decorum).
+#
+# DRAFT. The rubric says to score Section 6 "against the court-by-court guide
+# that follows", but the rubric document does not include that guide. This
+# file is a first draft written for The Bench so the feature can run. It has
+# NOT been reviewed by a law-trained person. Every court below carries
+# `draft = true`, and the app labels it "Draft guide" wherever it is shown.
+# When you have checked a court's entry, set `draft = false` for it and put
+# your name or initials in `reviewed_by`.
+#
+# Lines marked "Confirm" are the ones the drafter was least sure of.
+#
+# The hearing setup lists these courts in this order. `default` is the court
+# a hearing uses when none was chosen (and for hearings saved before courts
+# existed). To add a court, copy a [[court]] block and give it a new `id`;
+# no code changes are needed. Do not rename an `id` once hearings use it.
+#
+# Fields:
+#   id            stable key
+#   name          shown to the student
+#   draft         true until someone has reviewed the entry
+#   reviewed_by   who reviewed it (empty while draft)
+#   introduce     "do_not"    counsel must not introduce themself
+#                 "required"  counsel must state name and party
+#                 "customary" expected, though not a written rule everywhere
+#   salutation    the opening the court expects, word for word
+#   introduction  what to say (or not) about who you are
+#   rebuttal      how the appellant / petitioner keeps time for rebuttal
+#   bench_title   how to address a member of the bench
+#   presiding     how to address the presiding member
+#   avoid         forms of address that are wrong in this court
+#   clock         what to do when time runs out
+#   rebuttal_conduct  how rebuttal itself should go
+#   sources       where the entry came from, so a reviewer can check it
+
+version = 1
+default = "federal_court_of_appeals"
+
+# How the evaluation tells, in code, that counsel introduced themself in
+# their first turn. Checked against the court's `introduce` rule: an
+# introduction where the court says "do_not", or none where it says
+# "required", keeps rubric row 6.1 below 3. Case-insensitive regular
+# expressions; write them in single quotes.
+introduction_patterns = [
+  '\bmy name is\b',
+  '\bi represent\b',
+  '\bi am here on behalf of\b',
+  '''\b(?:i am|i['’]m) (?:counsel|here) for\b''',
+]
+
+[[court]]
+id = "us_supreme_court"
+name = "Supreme Court of the United States"
+draft = true
+reviewed_by = ""
+introduce = "do_not"
+salutation = "Mr. Chief Justice, and may it please the Court."
+introduction = "Do not introduce yourself. The Chief Justice calls the case and recognizes counsel by name; begin with the salutation and go straight to the argument."
+rebuttal = "Counsel for the petitioner may keep part of the time for rebuttal. Confirm: the Court's Guide for Counsel describes how rebuttal time is arranged; many moot programs instead expect an oral request at the start."
+bench_title = "\"Justice ___\" (for example, \"Justice Kagan\"), or \"Your Honor\"."
+presiding = "\"Mr. Chief Justice\" or \"Chief Justice ___\". In a moot court, use the form that fits the presiding member (\"Madam Chief Justice\")."
+avoid = [
+  "\"Judge ___\" for a Justice",
+  "\"Ms. ___\" or \"Mr. ___\" for a Justice",
+  "first names",
+  "introducing yourself by name",
+]
+clock = "When the red light comes on, stop. If you are answering a question, you may finish the answer briefly; otherwise close in one sentence (\"For these reasons, we ask the Court to reverse.\")."
+rebuttal_conduct = "Rebuttal begins without a new salutation, answers one or two points from the other side's argument, and raises nothing new."
+sources = [
+  "Rubric document, Section 6 note: the Supreme Court tells counsel \"Do not introduce yourself.\"",
+  "Supreme Court of the United States, Guide for Counsel in Cases to be Argued (confirm against the current edition).",
+]
+
+[[court]]
+id = "federal_court_of_appeals"
+name = "U.S. Court of Appeals (federal circuits generally)"
+draft = true
+reviewed_by = ""
+introduce = "required"
+salutation = "May it please the Court."
+introduction = "After the salutation, state your name and the party you represent (\"My name is ___, and I represent the appellant, ___.\"). The Third Circuit requires this; confirm the practice of the circuit you are preparing for."
+rebuttal = "Counsel for the appellant asks to reserve rebuttal time at the start (\"I would like to reserve two minutes for rebuttal.\"). Confirm: some circuits ask counsel to tell the clerk or courtroom deputy before argument instead."
+bench_title = "\"Your Honor\" or \"Judge ___\"."
+presiding = "\"Your Honor\", or \"Chief Judge ___\" when the chief judge presides."
+avoid = [
+  "\"Justice ___\" for a circuit judge",
+  "\"Ms. ___\" or \"Mr. ___\" for a judge",
+  "first names",
+  "\"you guys\" or other casual address",
+]
+clock = "When the red light comes on or the presiding judge calls time, stop. If you are answering a question, ask leave to finish (\"I see my time has expired. May I briefly finish my answer?\"); otherwise close in one sentence."
+rebuttal_conduct = "Rebuttal begins without a new salutation, answers one or two points from the appellee's argument, and raises nothing new."
+sources = [
+  "Rubric document, Section 6 note: the Third Circuit requires counsel to state their name and party.",
+  "Federal Rule of Appellate Procedure 34 and each circuit's local rules on oral argument (confirm for the circuit).",
+]
+
+[[court]]
+id = "state_appellate"
+name = "State appellate court (general)"
+draft = true
+reviewed_by = ""
+introduce = "customary"
+salutation = "May it please the Court."
+introduction = "After the salutation, state your name and the party you represent. Confirm the local rule for the court you are preparing for."
+rebuttal = "Counsel for the appellant usually asks to reserve rebuttal time at the start. Confirm the court's rule; some require the request before argument."
+bench_title = "\"Your Honor\" is always correct. Titles vary by state: members of many state supreme courts are \"Justice ___\", while some courts use \"Judge ___\" (New York's Court of Appeals, for example). Confirm for the court."
+presiding = "\"Your Honor\", or the presiding member's title (\"Chief Justice ___\" or \"Presiding Judge ___\") as the court uses it."
+avoid = [
+  "a title the court does not use (\"Judge\" where the court uses \"Justice\", or the reverse)",
+  "\"Ms. ___\" or \"Mr. ___\" for a member of the bench",
+  "first names",
+  "\"you guys\" or other casual address",
+]
+clock = "When time expires, stop. If you are answering a question, ask leave to finish; otherwise close in one sentence."
+rebuttal_conduct = "Rebuttal begins without a new salutation, answers one or two points from the appellee's argument, and raises nothing new."
+sources = [
+  "General appellate practice; confirm against the court's rules of appellate procedure and any oral-argument guide it publishes.",
+]

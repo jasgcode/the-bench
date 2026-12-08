@@ -1,0 +1,47 @@
+{
+  "id": "judge-1",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.86,
+    "weight": 0.75,
+    "race": {
+      "african": 1.0,
+      "asian": 0.0,
+      "caucasian": 0.0
+    }
+  },
+  "skin": "old_african_female",
+  "eyebrows": "eyebrow010",
+  "brow_color": [
+    0.75,
+    0.75,
+    0.76
+  ],
+  "hair": "afro01",
+  "hair_color": [
+    0.93,
+    0.93,
+    0.94
+  ],
+  "hair_scale": [
+    1.3,
+    1.05,
+    1.12
+  ],
+  "earrings": {
+    "color": [
+      0.9,
+      0.66,
+      0.2
+    ],
+    "size": 1.3
+  },
+  "clothes": [
+    "toigo_female_suit"
+  ],
+  "fabric_color": [
+    0.3,
+    0.03,
+    0.07
+  ]
+}

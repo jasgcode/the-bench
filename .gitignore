@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Agent harness config: local + machine-specific.
+.claude/settings.local.json
+
+# The root package.json carries only a `dev` script, so there should never be a
+# root node_modules — but `bun install` from the wrong directory creates one, and
+# frontend/.gitignore only covers its own.
+node_modules/
+
+# Python bytecode from tools/*.py
+__pycache__/
+*.py[oc]
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

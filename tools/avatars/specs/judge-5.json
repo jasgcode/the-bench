@@ -1,0 +1,35 @@
+{
+  "id": "judge-5",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.68,
+    "weight": 0.55,
+    "race": {
+      "african": 0.0,
+      "asian": 0.0,
+      "caucasian": 1.0
+    }
+  },
+  "skin": "toigo_light_skin_female_freckles",
+  "eyebrows": "eyebrow011",
+  "brow_color": [
+    0.45,
+    0.13,
+    0.05
+  ],
+  "hair": "toigo_blunt_bob",
+  "hair_color": [
+    0.62,
+    0.16,
+    0.05
+  ],
+  "clothes": [
+    "toigo_female_suit_2"
+  ],
+  "fabric_color": [
+    0.025,
+    0.025,
+    0.03
+  ],
+  "jabot": {}
+}

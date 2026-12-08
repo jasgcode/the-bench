@@ -1,0 +1,11 @@
+The Bench
+Copyright 2026 The Bench contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party material distributed in this repository:
+
+- frontend/public/models/presentation-coach/*.task: MediaPipe Face Landmarker
+  and Pose Landmarker models, Copyright Google LLC, Apache License 2.0.
+- frontend/public/models/judges/*: judge avatar models and thumbnails, built
+  by tools/avatars from CC0 MakeHuman/MPFB assets.

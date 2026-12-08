@@ -1,0 +1,40 @@
+{
+  "id": "judge-2",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.72,
+    "weight": 0.45,
+    "muscle": 0.5,
+    "race": {
+      "african": 0.0,
+      "asian": 0.85,
+      "caucasian": 0.15
+    }
+  },
+  "skin": "old_asian_male",
+  "eyebrows": "eyebrow001",
+  "brow_color": [
+    0.08,
+    0.08,
+    0.08
+  ],
+  "hair": "short02",
+  "hair_color": [
+    0.18,
+    0.18,
+    0.185
+  ],
+  "clothes": [
+    "toigo_suit_with_jacket_and_bowtie"
+  ],
+  "fabric_color": [
+    0.04,
+    0.06,
+    0.18
+  ],
+  "accent_color": [
+    0.8,
+    0.04,
+    0.04
+  ]
+}

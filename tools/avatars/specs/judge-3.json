@@ -1,0 +1,37 @@
+{
+  "id": "judge-3",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.92,
+    "weight": 0.95,
+    "race": {
+      "african": 0.1,
+      "asian": 0.15,
+      "caucasian": 0.75
+    }
+  },
+  "skin": "onlytheghosts_old_eurasian_male",
+  "eyebrows": "eyebrow006",
+  "brow_color": [
+    0.9,
+    0.9,
+    0.88
+  ],
+  "hair": null,
+  "beard": {
+    "color": [
+      0.78,
+      0.78,
+      0.76
+    ],
+    "thickness": 0.38
+  },
+  "clothes": [
+    "toigo_male_suit_tie_and_jacket"
+  ],
+  "fabric_color": [
+    0.02,
+    0.02,
+    0.02
+  ]
+}

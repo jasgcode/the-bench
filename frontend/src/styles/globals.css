@@ -1,0 +1,338 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Slightly off-white surface, warmer ink, softer borders. */
+  --color-bg: #faf9fc;
+  --color-ink: #1a1625;
+  --color-text: #3f3b4d;
+  /* Secondary text: clears AA (5.4:1 on bg, 5.1:1 on rail) while staying a
+     visible step below --color-text, so the type hierarchy survives. */
+  --color-muted: #6a6478;
+  /* Decorative dividers and card edges. Not for control boundaries. Those
+     need 3:1 (WCAG 1.4.11), which is what --color-field-border is for. */
+  --color-border: #ddd6e8;
+  --color-field-border: #948aa8;
+  --color-rail: #f4f1f8;
+
+  --color-purple-50: #f4f0ff;
+  --color-purple-500: #8b5cf6;
+  --color-purple-600: #7c3aed;
+  --color-purple-700: #6d28d9;
+  --color-purple-800: #5b21b6;
+
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+  --color-on-danger: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-muted: #fef3c7;
+  --color-warning-soft: #fffbeb;
+  --color-warning-ink: #78350f;
+
+  /* Public Sans is the US Web Design System face, drawn for civic and legal
+     documents, which is the register this product is imitating. One family
+     does both roles: hierarchy comes from weight, size, and tracking rather
+     than from switching between a serif and a sans. */
+  --font-sans:
+    'Public Sans Variable', 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Dark theme. Color tokens are overridden so every `bg-bg`, `text-ink`,
+   `border-border`, etc. picks up dark equivalents automatically. The
+   `data-theme` attribute is set on <html> by useApplyTheme(). */
+:root[data-theme='dark'] {
+  --color-bg: #14111a;
+  --color-ink: #f0ebf9;
+  --color-text: #d4d0de;
+  --color-muted: #948fa0;
+  --color-border: #3a3448;
+  --color-field-border: #736a8a;
+  --color-rail: #1a1525;
+
+  --color-purple-50: #2a1f4d;
+  --color-purple-500: #a78bfa;
+  --color-purple-600: #c4b5fd;
+  --color-purple-700: #ddd6fe;
+  --color-purple-800: #e9e0ff;
+
+  --color-success: #86efac;
+  --color-danger: #fca5a5;
+  --color-danger-soft: #341c24;
+  --color-on-danger: #1a0d12;
+  --color-warning: #fbbf24;
+  --color-warning-muted: #422f18;
+  --color-warning-soft: #2d2115;
+  --color-warning-ink: #fde68a;
+
+  color-scheme: dark;
+}
+
+/* One family means weight and tracking carry the hierarchy the serif used to.
+   Element selectors, so any explicit Tailwind weight or tracking still wins. */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  letter-spacing: -0.018em;
+}
+
+:root {
+  font: 18px/1.55 var(--font-sans);
+  letter-spacing: 0.01em;
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--color-purple-50);
+  color: var(--color-purple-700);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-purple-500);
+  outline-offset: 2px;
+}
+
+/* Form fields communicate focus through their own design (border color,
+   container ring, etc.). Drop the global outline so we don't double-up
+   with a purple ring on top of input borders. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Initial-paint stagger ----------------------------------------------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Word rotator -------------------------------------------------------------- */
+/* Each word is its own element stacked in the same grid cell. They take turns
+   fading in from below, holding, then fading out upward. Discrete swaps,
+   not a continuous scroll. Three words on a 12s loop means each holds ~3s. */
+
+.word-rotator {
+  display: inline-grid;
+  vertical-align: top;
+  line-height: 1;
+}
+
+.word-rotator > span {
+  grid-row: 1;
+  grid-column: 1;
+  text-align: center;
+  opacity: 0;
+  animation: word-pulse 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Negative delay on the first word so it's already in its hold phase at t=0
+   (no awkward empty slot during the page-load fade-in). */
+.word-rotator > span:nth-child(1) {
+  animation-delay: -0.5s;
+}
+.word-rotator > span:nth-child(2) {
+  animation-delay: 3.5s;
+}
+.word-rotator > span:nth-child(3) {
+  animation-delay: 7.5s;
+}
+
+@keyframes word-pulse {
+  /* 12s cycle, 4s of "active" time per word (1/3 of cycle):
+     0–0.5s  enter from below
+     0.5–3.5s  hold visible
+     3.5–4s  exit upward
+     4–12s  dormant (invisible) until next cycle */
+  0% {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+  4.16% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  29.16% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  33.33% {
+    opacity: 0;
+    transform: translateY(-0.4em);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.4em);
+  }
+}
+
+/* Brief processing ---------------------------------------------------------- */
+/* The parse is a slow server round trip with nothing to stream, so the wait is
+   dressed as what it actually is: a page being read. A tinted band sweeps down
+   each document card while the skeleton lines under it pulse out of phase, so
+   the two cards never look like one synchronised loop. */
+
+@keyframes brief-scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(210%);
+  }
+}
+
+@keyframes brief-line {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.brief-scan::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 42%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in oklab, var(--color-purple-500) 22%, transparent),
+    transparent
+  );
+  /* animation-delay is not inherited by a pseudo-element, so the per-card
+     offset arrives as a custom property set inline instead. */
+  animation: brief-scan 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation-delay: var(--scan-delay, 0ms);
+}
+
+.brief-line {
+  animation: brief-line 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: none;
+  }
+  .word-rotator > span {
+    animation: none;
+  }
+  .word-rotator > span:first-child {
+    opacity: 1;
+  }
+  .word-rotator > span:not(:first-child) {
+    display: none;
+  }
+  /* No sweep, no pulse: the card keeps a static tint so it still reads as
+     "working" without motion. */
+  .brief-scan::after {
+    animation: none;
+    inset: 0;
+    height: 100%;
+    opacity: 0.5;
+  }
+  .brief-line {
+    animation: none;
+  }
+}
+
+/* Hearing readability -------------------------------------------------------
+   The root font is 18px, so 1rem = 18px. Sizes below are given in rem with the
+   rendered pixel size alongside; every one clears the WCAG 2.2 guidance of
+   ≥16px body, ≥14px captions, and ≥1.5 line height. */
+
+@layer components {
+  .hearing-body {
+    /* 18px */
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+  }
+
+  .hearing-body-secondary {
+    /* 17px */
+    font-size: 0.9444rem;
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+
+  .hearing-caption {
+    /* 15.75px */
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .hearing-eyebrow {
+    font-family: var(--font-display);
+    /* 14.6px */
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    line-height: 1.45;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .hearing-label {
+    /* 17px */
+    font-size: 0.9444rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .hearing-badge {
+    font-family: var(--font-display);
+    /* 14.6px */
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--color-purple-800);
+  }
+
+  .hearing-input {
+    /* 18px */
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--color-ink);
+  }
+
+  .hearing-input::placeholder {
+    color: var(--color-muted);
+  }
+}

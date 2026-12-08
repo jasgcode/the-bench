@@ -1,0 +1,70 @@
+# Voices the bench can speak in besides the standard one.
+#
+# Anyone can edit this file: no Python needed. A student picks one of these at
+# hearing setup under "Bench voice". The choice only appears when this file
+# lists at least one voice AND the server has ELEVENLABS_API_KEY set. With
+# either missing, every hearing uses the standard voice and nothing else changes.
+#
+# The voices come from your own ElevenLabs account. They are not listed here in
+# advance because ElevenLabs is retiring its default voices on 2026-12-31 and
+# publishes no fixed list of ids. To see the voices your key can use, with their
+# ids, run from the repo root:
+#
+#   uv run --project backend python tools/list_elevenlabs_voices.py
+#
+# A voice:
+#   id           stable key saved with a hearing. Lowercase letters, digits and
+#                underscores. Do not rename it once hearings have been saved; a
+#                hearing that names a voice no longer listed uses the standard one.
+#   name         what the student sees, up to 60 characters
+#   description  one line the student sees under the name, up to 200 characters
+#   voice_id     the ElevenLabs voice id. It stays on the server.
+#
+# Example:
+#
+#   [[voices]]
+#   id = "measured"
+#   name = "Measured"
+#   description = "Low and unhurried. Suits a patient, senior judge."
+#   voice_id = "paste-the-id-here"
+
+version = 1
+
+# The ElevenLabs model that reads the bench's words. Eleven v4 Turbo is the v4
+# variant built for real-time speech, which matters because counsel is waiting
+# on the question. "eleven_v4" is the slower, full-quality variant.
+model = "eleven_v4_turbo"
+
+# Only MP3 formats are accepted; the browser is told the audio is MP3.
+output_format = "mp3_44100_128"
+
+# How long to wait for ElevenLabs before the bench uses the standard voice.
+timeout_seconds = 15
+
+# ElevenLabs "Infinity" voices, which stay in the Voice Library after the
+# default voices retire on 2026-12-31. Ids from ElevenLabs' "What are Default
+# voices?" help page, read 2026-12-01. Not yet heard through this app's key.
+
+[[voices]]
+id = "measured"
+name = "Measured"
+description = "Low and unhurried. A patient, senior appellate judge."
+voice_id = "FrS6cKLB1wg4WYgPa9GW"  # Wyatt - Seasoned Mentor
+
+[[voices]]
+id = "exacting"
+name = "Exacting"
+description = "Crisp and quick. Presses hard on precedent and the record."
+voice_id = "WQP7cQUF5aAS6Axh5yaa"  # Elara - Crisp Pro Narrator
+
+[[voices]]
+id = "warm"
+name = "Warm"
+description = "Calm and conversational. Good for a first argument."
+voice_id = "OZ0L6eISlOejga3XjDFt"  # Talia - Warm Soft Guide
+
+[[voices]]
+id = "formal"
+name = "Formal"
+description = "Deep and deliberate. A traditional, by-the-book bench."
+voice_id = "6WwXjDDEMyNmFG95zycZ"  # Eldrin - Crisp British Baritone

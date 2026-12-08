@@ -1,0 +1,3015 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "The Bench",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/auth/config": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Auth Config",
+        "description": "Public: hands the browser the WorkOS client id so the SPA and the backend\nvalidate against a single source of truth (no duplicated VITE_ env var),\nplus the kill-switch state so the SPA can adapt while WorkOS is down.",
+        "operationId": "auth_config_api_auth_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthConfigResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/ws-ticket": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Websocket Ticket",
+        "description": "Exchange a bearer-authenticated HTTP request for a one-use WS ticket.",
+        "operationId": "websocket_ticket_api_auth_ws_ticket_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebSocketTicketRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebSocketTicketResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/agents": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "List Agents",
+        "operationId": "list_agents_api_agents_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentsListResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/projected-timeline/generate-stream": {
+      "post": {
+        "tags": [
+          "projected-timeline"
+        ],
+        "summary": "Generate Projected Timeline Stream",
+        "operationId": "generate_projected_timeline_stream_api_projected_timeline_generate_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TopicPredictionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/documents/analyze": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Analyze Document",
+        "operationId": "analyze_document_api_documents_analyze_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentAnalyzeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentAnalyzeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/documents/opposing-brief": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "Generate Opposing Brief",
+        "description": "Draft the other side's brief from counsel's extracted brief.",
+        "operationId": "generate_opposing_brief_api_documents_opposing_brief_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpposingBriefRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpposingBriefResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/hearing/azure-services": {
+      "get": {
+        "tags": [
+          "hearing"
+        ],
+        "summary": "Azure Services Status",
+        "operationId": "azure_services_status_api_hearing_azure_services_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HearingAzureServicesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/hearing/speech-token": {
+      "get": {
+        "tags": [
+          "hearing"
+        ],
+        "summary": "Speech Token",
+        "operationId": "speech_token_api_hearing_speech_token_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpeechTokenResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/hearing/transcription-options": {
+      "get": {
+        "tags": [
+          "hearing"
+        ],
+        "summary": "Transcription Options",
+        "description": "What the setup form may offer besides the standard (Azure) transcriber.",
+        "operationId": "transcription_options_api_hearing_transcription_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranscriptionOptionsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/hearing/scribe-token": {
+      "get": {
+        "tags": [
+          "hearing"
+        ],
+        "summary": "Scribe Token",
+        "description": "A single-use token for the browser to stream counsel's speech to ElevenLabs.",
+        "operationId": "scribe_token_api_hearing_scribe_token_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScribeTokenResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/court-guides": {
+      "get": {
+        "tags": [
+          "court-guides"
+        ],
+        "summary": "List Court Guides",
+        "description": "The courts a hearing can be argued in, with this user's versions applied.",
+        "operationId": "list_court_guides_api_court_guides_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourtGuidesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "court-guides"
+        ],
+        "summary": "Add Court Guide",
+        "description": "Add a court of the caller's own.",
+        "operationId": "add_court_guide_api_court_guides_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourtGuideFields"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourtGuideEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/court-guides/{court_id}": {
+      "put": {
+        "tags": [
+          "court-guides"
+        ],
+        "summary": "Update Court Guide",
+        "description": "Save the caller's version of a shipped court, or edit one of their own courts.",
+        "operationId": "update_court_guide_api_court_guides__court_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "court_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Court Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourtGuideFields"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourtGuideEntry"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "court-guides"
+        ],
+        "summary": "Delete Court Guide",
+        "description": "Reset a shipped court to the default, or delete one of the caller's own courts.",
+        "operationId": "delete_court_guide_api_court_guides__court_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "court_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+              "title": "Court Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/judge-instructions": {
+      "get": {
+        "tags": [
+          "judge-instructions"
+        ],
+        "summary": "Get Judge Instructions",
+        "operationId": "get_judge_instructions_api_judge_instructions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JudgeInstructionsResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/bench-voices": {
+      "get": {
+        "tags": [
+          "bench-voices"
+        ],
+        "summary": "Get Bench Voices",
+        "operationId": "get_bench_voices_api_bench_voices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchVoicesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/user-state/me": {
+      "get": {
+        "tags": [
+          "cloud-state"
+        ],
+        "summary": "Read User State",
+        "operationId": "read_user_state_api_user_state_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStateResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "cloud-state"
+        ],
+        "summary": "Write User State",
+        "operationId": "write_user_state_api_user_state_me_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserStateUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserStateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/artifacts/smoke": {
+      "post": {
+        "tags": [
+          "cloud-state"
+        ],
+        "summary": "Create Artifact",
+        "operationId": "create_artifact_api_artifacts_smoke_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArtifactSmokeUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtifactSmokeUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/usage": {
+      "get": {
+        "tags": [
+          "usage"
+        ],
+        "summary": "Read Usage",
+        "description": "The caller's own quota state. Never exposes another user's counters.",
+        "operationId": "read_usage_api_usage_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsageResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/sessions": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Read Sessions",
+        "operationId": "read_sessions_api_sessions_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SessionRecord"
+                  },
+                  "type": "array",
+                  "title": "Response Read Sessions Api Sessions Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Add Session",
+        "operationId": "add_session_api_sessions_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/sessions/{session_id}": {
+      "get": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Read Session",
+        "operationId": "read_session_api_sessions__session_id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Patch Session",
+        "operationId": "patch_session_api_sessions__session_id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SessionUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionRecord"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "sessions"
+        ],
+        "summary": "Remove Session",
+        "operationId": "remove_session_api_sessions__session_id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/socratic/respond": {
+      "post": {
+        "tags": [
+          "socratic"
+        ],
+        "summary": "Respond",
+        "operationId": "respond_api_socratic_respond_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocraticRespondRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SocraticRespondResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/feedback/contact": {
+      "get": {
+        "tags": [
+          "feedback"
+        ],
+        "summary": "Feedback Contact",
+        "description": "Deliberately gated on `get_current_user`, not `get_approved_user`.\n\nThis mirrors the POST below. A waitlisted account is blocked from the\nproduct but must still be able to report that it cannot get in, which is\nexactly the feedback worth hearing during an alpha.",
+        "operationId": "feedback_contact_api_feedback_contact_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackContactResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "tags": [
+          "feedback"
+        ],
+        "summary": "Submit Feedback",
+        "operationId": "submit_feedback_api_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/features": {
+      "get": {
+        "summary": "Feature Availability",
+        "operationId": "feature_availability_api_features_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeatureAvailabilityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ready": {
+      "get": {
+        "summary": "Readiness",
+        "operationId": "readiness_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "triggers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Triggers"
+          },
+          "example_questions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Example Questions"
+          },
+          "extra_prompt": {
+            "type": "string",
+            "title": "Extra Prompt"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          },
+          "is_custom": {
+            "type": "boolean",
+            "title": "Is Custom",
+            "default": false
+          },
+          "voice_id": {
+            "type": "string",
+            "title": "Voice Id",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "color",
+          "description",
+          "triggers",
+          "example_questions",
+          "extra_prompt"
+        ],
+        "title": "AgentResponse"
+      },
+      "AgentsListResponse": {
+        "properties": {
+          "agents": {
+            "items": {
+              "$ref": "#/components/schemas/AgentResponse"
+            },
+            "type": "array",
+            "title": "Agents"
+          },
+          "default_panel_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Default Panel Ids",
+            "description": "Canonical full-accuracy panel order used during hearing setup."
+          },
+          "system_prompt_template": {
+            "type": "string",
+            "title": "System Prompt Template",
+            "description": "A template the engine may serve so the setup UI can show how a judge's fields are used. Slots in braces are filled from the agent's fields."
+          }
+        },
+        "type": "object",
+        "required": [
+          "agents",
+          "default_panel_ids",
+          "system_prompt_template"
+        ],
+        "title": "AgentsListResponse"
+      },
+      "ArtifactSmokeUploadRequest": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Filename"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type",
+            "default": "application/octet-stream"
+          },
+          "content_base64": {
+            "type": "string",
+            "maxLength": 10485760,
+            "minLength": 1,
+            "title": "Content Base64"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id",
+            "default": "smoke-user"
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "maxProperties": 16,
+            "title": "Metadata"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "content_base64"
+        ],
+        "title": "ArtifactSmokeUploadRequest"
+      },
+      "ArtifactSmokeUploadResponse": {
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "title": "Artifact Id"
+          },
+          "user_id": {
+            "type": "string",
+            "title": "User Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "blob_name": {
+            "type": "string",
+            "title": "Blob Name"
+          },
+          "container": {
+            "type": "string",
+            "title": "Container"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "cloud": {
+            "$ref": "#/components/schemas/CloudStateStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "artifact_id",
+          "user_id",
+          "filename",
+          "content_type",
+          "blob_name",
+          "container",
+          "size_bytes",
+          "cloud"
+        ],
+        "title": "ArtifactSmokeUploadResponse"
+      },
+      "AuthConfigResponse": {
+        "properties": {
+          "clientId": {
+            "type": "string",
+            "title": "Clientid"
+          },
+          "workosAvailable": {
+            "type": "boolean",
+            "title": "Workosavailable"
+          }
+        },
+        "type": "object",
+        "required": [
+          "clientId",
+          "workosAvailable"
+        ],
+        "title": "AuthConfigResponse"
+      },
+      "BenchEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "default": {
+            "type": "boolean",
+            "title": "Default"
+          },
+          "values": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "type": "object",
+            "title": "Values"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description",
+          "default",
+          "values"
+        ],
+        "title": "BenchEntry"
+      },
+      "BenchVoiceEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Sent back as `bench_voice` on the hearing's config frame."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "title": "BenchVoiceEntry"
+      },
+      "BenchVoicesResponse": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Who reads these voices aloud. 'elevenlabs' today."
+          },
+          "voices": {
+            "items": {
+              "$ref": "#/components/schemas/BenchVoiceEntry"
+            },
+            "type": "array",
+            "title": "Voices",
+            "description": "Empty when no optional voice is configured: the standard voice only."
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "voices"
+        ],
+        "title": "BenchVoicesResponse"
+      },
+      "CloudServiceStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "detail"
+        ],
+        "title": "CloudServiceStatus"
+      },
+      "CloudStateStatus": {
+        "properties": {
+          "cosmos": {
+            "$ref": "#/components/schemas/CloudServiceStatus"
+          },
+          "blob": {
+            "$ref": "#/components/schemas/CloudServiceStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cosmos",
+          "blob"
+        ],
+        "title": "CloudStateStatus"
+      },
+      "CourtGuideEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "default",
+              "customized",
+              "custom"
+            ],
+            "title": "Origin"
+          },
+          "draft": {
+            "type": "boolean",
+            "title": "Draft"
+          },
+          "reviewed_by": {
+            "type": "string",
+            "title": "Reviewed By"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "introduce": {
+            "type": "string",
+            "enum": [
+              "do_not",
+              "required",
+              "customary"
+            ],
+            "title": "Introduce"
+          },
+          "salutation": {
+            "type": "string",
+            "title": "Salutation"
+          },
+          "introduction": {
+            "type": "string",
+            "title": "Introduction"
+          },
+          "rebuttal": {
+            "type": "string",
+            "title": "Rebuttal"
+          },
+          "bench_title": {
+            "type": "string",
+            "title": "Bench Title"
+          },
+          "presiding": {
+            "type": "string",
+            "title": "Presiding"
+          },
+          "avoid": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Avoid"
+          },
+          "clock": {
+            "type": "string",
+            "title": "Clock"
+          },
+          "rebuttal_conduct": {
+            "type": "string",
+            "title": "Rebuttal Conduct"
+          },
+          "sources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "origin",
+          "draft",
+          "reviewed_by",
+          "updated_at",
+          "name",
+          "introduce",
+          "salutation",
+          "introduction",
+          "rebuttal",
+          "bench_title",
+          "presiding",
+          "avoid",
+          "clock",
+          "rebuttal_conduct",
+          "sources"
+        ],
+        "title": "CourtGuideEntry",
+        "description": "One court's Section 6 protocol as this user sees it."
+      },
+      "CourtGuideFields": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "introduce": {
+            "type": "string",
+            "enum": [
+              "do_not",
+              "required",
+              "customary"
+            ],
+            "title": "Introduce"
+          },
+          "salutation": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Salutation"
+          },
+          "introduction": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 1,
+            "title": "Introduction"
+          },
+          "rebuttal": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 1,
+            "title": "Rebuttal"
+          },
+          "bench_title": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Bench Title"
+          },
+          "presiding": {
+            "type": "string",
+            "maxLength": 400,
+            "minLength": 1,
+            "title": "Presiding"
+          },
+          "avoid": {
+            "items": {
+              "type": "string",
+              "maxLength": 200,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Avoid"
+          },
+          "clock": {
+            "type": "string",
+            "maxLength": 800,
+            "minLength": 1,
+            "title": "Clock"
+          },
+          "rebuttal_conduct": {
+            "type": "string",
+            "maxLength": 800,
+            "title": "Rebuttal Conduct",
+            "default": ""
+          },
+          "sources": {
+            "items": {
+              "type": "string",
+              "maxLength": 300,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Sources"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "introduce",
+          "salutation",
+          "introduction",
+          "rebuttal",
+          "bench_title",
+          "presiding",
+          "clock"
+        ],
+        "title": "CourtGuideFields",
+        "description": "The editable part of a court guide. Every field is bounded."
+      },
+      "CourtGuidesResponse": {
+        "properties": {
+          "default": {
+            "type": "string",
+            "title": "Default"
+          },
+          "courts": {
+            "items": {
+              "$ref": "#/components/schemas/CourtGuideEntry"
+            },
+            "type": "array",
+            "title": "Courts"
+          },
+          "max_custom_courts": {
+            "type": "integer",
+            "title": "Max Custom Courts"
+          },
+          "customizations_available": {
+            "type": "boolean",
+            "title": "Customizations Available"
+          }
+        },
+        "type": "object",
+        "required": [
+          "default",
+          "courts",
+          "max_custom_courts",
+          "customizations_available"
+        ],
+        "title": "CourtGuidesResponse"
+      },
+      "CurrentUser": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "displayName": {
+            "type": "string",
+            "title": "Displayname"
+          },
+          "initials": {
+            "type": "string",
+            "title": "Initials"
+          },
+          "plan": {
+            "type": "string",
+            "title": "Plan"
+          },
+          "planLabel": {
+            "type": "string",
+            "title": "Planlabel"
+          },
+          "roleLabel": {
+            "type": "string",
+            "title": "Rolelabel",
+            "default": "Alpha Tester"
+          },
+          "joinedAt": {
+            "type": "string",
+            "title": "Joinedat"
+          },
+          "approved": {
+            "type": "boolean",
+            "title": "Approved",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "displayName",
+          "initials",
+          "plan",
+          "planLabel",
+          "joinedAt"
+        ],
+        "title": "CurrentUser"
+      },
+      "DocumentAnalyzeRequest": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Filename",
+            "default": "document.pdf"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type",
+            "default": "application/pdf"
+          },
+          "content_base64": {
+            "type": "string",
+            "maxLength": 13981016,
+            "minLength": 1,
+            "title": "Content Base64"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt"
+          }
+        },
+        "type": "object",
+        "required": [
+          "content_base64"
+        ],
+        "title": "DocumentAnalyzeRequest"
+      },
+      "DocumentAnalyzeResponse": {
+        "properties": {
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "content_type": {
+            "type": "string",
+            "title": "Content Type"
+          },
+          "extracted_text": {
+            "type": "string",
+            "title": "Extracted Text"
+          },
+          "suggested_title": {
+            "type": "string",
+            "title": "Suggested Title"
+          },
+          "model_output": {
+            "type": "string",
+            "title": "Model Output"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          },
+          "structured_brief": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Structured Brief"
+          }
+        },
+        "type": "object",
+        "required": [
+          "filename",
+          "content_type",
+          "extracted_text",
+          "suggested_title",
+          "model_output",
+          "model",
+          "pages"
+        ],
+        "title": "DocumentAnalyzeResponse"
+      },
+      "EngineStatus": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "The engine's id, e.g. 'demo'."
+          },
+          "label": {
+            "type": "string",
+            "title": "Label",
+            "description": "Human-readable name for the services panel."
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready",
+            "description": "False when the engine cannot serve a hearing."
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail",
+            "default": ""
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Capabilities",
+            "description": "Optional features this engine offers, keyed by feature name."
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "ready"
+        ],
+        "title": "EngineStatus",
+        "description": "What ``/api/features`` and the services panel say about the engine."
+      },
+      "FeatureAvailability": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "label"
+        ],
+        "title": "FeatureAvailability"
+      },
+      "FeatureAvailabilityResponse": {
+        "properties": {
+          "hearing": {
+            "$ref": "#/components/schemas/FeatureAvailability"
+          },
+          "research": {
+            "$ref": "#/components/schemas/FeatureAvailability"
+          },
+          "judge_search": {
+            "$ref": "#/components/schemas/FeatureAvailability"
+          },
+          "socratic": {
+            "$ref": "#/components/schemas/FeatureAvailability"
+          },
+          "show_performance_score": {
+            "type": "boolean",
+            "title": "Show Performance Score",
+            "default": false
+          },
+          "debug_ui": {
+            "type": "boolean",
+            "title": "Debug Ui",
+            "default": false
+          },
+          "engine": {
+            "$ref": "#/components/schemas/EngineStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "hearing",
+          "research",
+          "judge_search",
+          "socratic",
+          "engine"
+        ],
+        "title": "FeatureAvailabilityResponse"
+      },
+      "FeedbackContactResponse": {
+        "properties": {
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "title": "FeedbackContactResponse",
+        "description": "The maintainer address for the \"email it directly\" fallback.\n\nServed from the backend rather than inlined into the SPA: a `VITE_` value is\nbaked into the public JS bundle at build time, where address harvesters read\nit. Behind auth it is not secret -- any signed-in tester can read it off the\nnetwork tab -- but it is no longer scrapeable by anonymous bots, which is the\nactual threat here."
+      },
+      "FeedbackContextRequest": {
+        "properties": {
+          "route": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Route"
+          },
+          "workspace_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Workspace Mode"
+          }
+        },
+        "type": "object",
+        "title": "FeedbackContextRequest"
+      },
+      "FeedbackRequest": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "bug",
+              "idea",
+              "other"
+            ],
+            "title": "Category"
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Message"
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FeedbackContextRequest"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "message"
+        ],
+        "title": "FeedbackRequest"
+      },
+      "FeedbackResponse": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "createdAt"
+        ],
+        "title": "FeedbackResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse"
+      },
+      "HearingAzureServicesResponse": {
+        "properties": {
+          "document_intelligence": {
+            "$ref": "#/components/schemas/HearingServiceStatus"
+          },
+          "llm": {
+            "$ref": "#/components/schemas/HearingServiceStatus"
+          },
+          "stt": {
+            "$ref": "#/components/schemas/HearingServiceStatus"
+          },
+          "tts": {
+            "$ref": "#/components/schemas/HearingServiceStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "document_intelligence",
+          "llm",
+          "stt",
+          "tts"
+        ],
+        "title": "HearingAzureServicesResponse"
+      },
+      "HearingServiceStatus": {
+        "properties": {
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "reachable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reachable"
+          },
+          "latency_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "service",
+          "provider",
+          "configured",
+          "detail"
+        ],
+        "title": "HearingServiceStatus"
+      },
+      "JudgeInstructionsResponse": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "sections": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Sections"
+          },
+          "settings": {
+            "items": {
+              "$ref": "#/components/schemas/SettingEntry"
+            },
+            "type": "array",
+            "title": "Settings"
+          },
+          "benches": {
+            "items": {
+              "$ref": "#/components/schemas/BenchEntry"
+            },
+            "type": "array",
+            "title": "Benches"
+          },
+          "question_types": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionTypeEntry"
+            },
+            "type": "array",
+            "title": "Question Types"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "sections",
+          "settings",
+          "benches",
+          "question_types"
+        ],
+        "title": "JudgeInstructionsResponse"
+      },
+      "OpposingBriefRequest": {
+        "properties": {
+          "source_text": {
+            "type": "string",
+            "maxLength": 200000,
+            "minLength": 200,
+            "title": "Source Text"
+          },
+          "user_role": {
+            "type": "string",
+            "enum": [
+              "appellant",
+              "appellee"
+            ],
+            "title": "User Role"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source_text",
+          "user_role"
+        ],
+        "title": "OpposingBriefRequest"
+      },
+      "OpposingBriefResponse": {
+        "properties": {
+          "ai_generated": {
+            "type": "boolean",
+            "const": true,
+            "title": "Ai Generated",
+            "default": true
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "appellant",
+              "appellee"
+            ],
+            "title": "Side"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "brief_text": {
+            "type": "string",
+            "title": "Brief Text"
+          },
+          "suggested_title": {
+            "type": "string",
+            "title": "Suggested Title"
+          },
+          "model_output": {
+            "type": "string",
+            "title": "Model Output"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages"
+          },
+          "structured_brief": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Structured Brief"
+          },
+          "source_truncated": {
+            "type": "boolean",
+            "title": "Source Truncated"
+          },
+          "draft_truncated": {
+            "type": "boolean",
+            "title": "Draft Truncated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "side",
+          "filename",
+          "brief_text",
+          "suggested_title",
+          "model_output",
+          "model",
+          "pages",
+          "source_truncated",
+          "draft_truncated"
+        ],
+        "title": "OpposingBriefResponse",
+        "description": "An AI-written brief, shaped so the client can seat it like an uploaded one."
+      },
+      "OptionEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds",
+            "description": "For a bound setting: the timer value this option sets."
+          },
+          "seconds_before_end": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seconds Before End",
+            "description": "For a bound setting: the timer runs until this long before time is up."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "title": "OptionEntry"
+      },
+      "QuestionTypeEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "purpose": {
+            "type": "string",
+            "title": "Purpose"
+          },
+          "stages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Stages"
+          },
+          "examples": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Examples"
+          },
+          "anticipated": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Anticipated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "purpose",
+          "stages",
+          "examples",
+          "anticipated"
+        ],
+        "title": "QuestionTypeEntry"
+      },
+      "ScribeTokenResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token",
+            "description": "Single-use: opens one ElevenLabs realtime socket."
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "title": "Expires In Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "model_id",
+          "expires_in_seconds"
+        ],
+        "title": "ScribeTokenResponse"
+      },
+      "SessionCreate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "title"
+        ],
+        "title": "SessionCreate"
+      },
+      "SessionRecord": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Id"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "createdAt": {
+            "type": "string",
+            "title": "Createdat"
+          },
+          "pinned": {
+            "type": "boolean",
+            "title": "Pinned",
+            "default": false
+          },
+          "started": {
+            "type": "boolean",
+            "title": "Started",
+            "default": false
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "mode",
+          "title",
+          "createdAt"
+        ],
+        "title": "SessionRecord"
+      },
+      "SessionUpdate": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "pinned": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pinned"
+          },
+          "started": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query"
+          },
+          "content": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Content"
+          }
+        },
+        "type": "object",
+        "title": "SessionUpdate"
+      },
+      "SettingEntry": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "starred": {
+            "type": "boolean",
+            "title": "Starred"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "description": "'choice' (one option) or 'multi' (min to max options)."
+          },
+          "default": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Default"
+          },
+          "min": {
+            "type": "integer",
+            "title": "Min"
+          },
+          "max": {
+            "type": "integer",
+            "title": "Max"
+          },
+          "binds": {
+            "type": "string",
+            "title": "Binds",
+            "description": "'' for a setting sent in the config frame's judge_settings. 'opening_block' or 'answer_window' for a shortcut that sets appellant_block_seconds or interruption_delay_sec instead."
+          },
+          "options": {
+            "items": {
+              "$ref": "#/components/schemas/OptionEntry"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "section",
+          "title",
+          "description",
+          "starred",
+          "kind",
+          "default",
+          "min",
+          "max",
+          "binds",
+          "options"
+        ],
+        "title": "SettingEntry"
+      },
+      "SocraticExchangeRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 3,
+            "title": "Question"
+          },
+          "answer": {
+            "type": "string",
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Answer"
+          },
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question",
+          "answer"
+        ],
+        "title": "SocraticExchangeRequest"
+      },
+      "SocraticRespondRequest": {
+        "properties": {
+          "topic": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Topic"
+          },
+          "focus": {
+            "type": "string",
+            "enum": [
+              "doctrine",
+              "application",
+              "counterargument"
+            ],
+            "title": "Focus"
+          },
+          "acknowledged_policy": {
+            "type": "boolean",
+            "title": "Acknowledged Policy"
+          },
+          "exchanges": {
+            "items": {
+              "$ref": "#/components/schemas/SocraticExchangeRequest"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Exchanges"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic",
+          "focus",
+          "acknowledged_policy"
+        ],
+        "title": "SocraticRespondRequest"
+      },
+      "SocraticRespondResponse": {
+        "properties": {
+          "feedback": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "model",
+              "fallback"
+            ],
+            "title": "Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feedback",
+          "question",
+          "source"
+        ],
+        "title": "SocraticRespondResponse"
+      },
+      "SpeechTokenResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "expires_in_seconds": {
+            "type": "integer",
+            "title": "Expires In Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "region",
+          "language",
+          "expires_in_seconds"
+        ],
+        "title": "SpeechTokenResponse"
+      },
+      "TopicPredictionRequest": {
+        "properties": {
+          "appellant_brief": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Appellant Brief"
+          },
+          "appellee_brief": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Appellee Brief"
+          },
+          "num_predictions": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Num Predictions",
+            "default": 5
+          },
+          "proceeding_type": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Proceeding Type",
+            "default": "appellate argument"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "appellant_brief",
+          "appellee_brief"
+        ],
+        "title": "TopicPredictionRequest",
+        "description": "Request body for generating predicted judge topic agendas."
+      },
+      "TranscriptionOptionsResponse": {
+        "properties": {
+          "elevenlabs": {
+            "type": "boolean",
+            "title": "Elevenlabs",
+            "description": "Whether counsel may choose ElevenLabs Scribe to transcribe their speech."
+          },
+          "elevenlabs_model": {
+            "type": "string",
+            "title": "Elevenlabs Model",
+            "description": "The ElevenLabs realtime model that would be used."
+          }
+        },
+        "type": "object",
+        "required": [
+          "elevenlabs",
+          "elevenlabs_model"
+        ],
+        "title": "TranscriptionOptionsResponse"
+      },
+      "UsageCounterResponse": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "used": {
+            "type": "integer",
+            "title": "Used"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action",
+          "used",
+          "limit"
+        ],
+        "title": "UsageCounterResponse"
+      },
+      "UsageResponse": {
+        "properties": {
+          "unlimited": {
+            "type": "boolean",
+            "title": "Unlimited"
+          },
+          "window": {
+            "type": "string",
+            "title": "Window"
+          },
+          "resets_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Resets At"
+          },
+          "counters": {
+            "items": {
+              "$ref": "#/components/schemas/UsageCounterResponse"
+            },
+            "type": "array",
+            "title": "Counters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unlimited",
+          "window",
+          "resets_at",
+          "counters"
+        ],
+        "title": "UsageResponse"
+      },
+      "UserStateResponse": {
+        "properties": {
+          "user": {
+            "$ref": "#/components/schemas/CurrentUser"
+          },
+          "cloud": {
+            "$ref": "#/components/schemas/CloudStateStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user",
+          "cloud"
+        ],
+        "title": "UserStateResponse"
+      },
+      "UserStateUpdate": {
+        "properties": {
+          "displayName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Displayname"
+          },
+          "approved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Approved"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "UserStateUpdate"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WebSocketTicketRequest": {
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_-]+$",
+            "title": "Sessionid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sessionId"
+        ],
+        "title": "WebSocketTicketRequest"
+      },
+      "WebSocketTicketResponse": {
+        "properties": {
+          "ticket": {
+            "type": "string",
+            "title": "Ticket"
+          },
+          "expiresInSeconds": {
+            "type": "integer",
+            "title": "Expiresinseconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket",
+          "expiresInSeconds"
+        ],
+        "title": "WebSocketTicketResponse"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
